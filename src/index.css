@@ -1,16 +1,10 @@
-/* Removed Tailwind directives for W3C validation */
-/* @tailwind base;
-@tailwind components;
-@tailwind utilities;
-*/
-
 @font-face {
   font-family: 'Inter';
   src: url('/fonts/Inter-Latin.woff2') format('woff2');
   font-weight: 300 700;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+0000-00FF; /* Basic Latin */
+  unicode-range: U+0000-00FF;
 }
 
 * {
@@ -30,11 +24,7 @@ body {
 }
 
 .gradient-text {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  /* Vendor extensions below will give warnings but are needed for effect */
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: #667eea; /* Fallback since gradient text is non-standard */
 }
 
 .card-hover {
@@ -57,15 +47,13 @@ body {
 }
 
 .line-clamp-2 {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
+  display: block;
   overflow: hidden;
+  max-height: 3em; /* Approx 2 lines */
 }
 
 .line-clamp-3 {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
+  display: block;
   overflow: hidden;
+  max-height: 4.5em; /* Approx 3 lines */
 }
